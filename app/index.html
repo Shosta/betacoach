@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>BetaCoach</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header>🧗 BetaCoach</header>
+  <main>
+    <label class="big-btn">⬆ IMPORTER / FILMER
+      <input id="file" type="file" accept="video/*" capture="environment" hidden />
+    </label>
+    <div class="stage">
+      <video id="video" playsinline muted controls></video>
+      <canvas id="overlay"></canvas>
+    </div>
+    <p id="status"></p>
+    <ul id="report"></ul>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+:root { --bg: #121212; --fg: #f2f2f2; --accent: #FF7A1A; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: system-ui, sans-serif; }
+header { padding: 16px; font-size: 1.4rem; font-weight: 700; }
+main { padding: 0 16px 32px; }
+.big-btn { display: block; text-align: center; padding: 20px; border-radius: 16px; background: var(--accent); color: #000; font-weight: 700; font-size: 1.2rem; }
+.stage { position: relative; margin-top: 16px; }
+.stage video, .stage canvas { width: 100%; display: block; }
+.stage canvas { position: absolute; inset: 0; pointer-events: none; }
+#report li { margin: 8px 0; padding: 12px; background: #1e1e1e; border-left: 4px solid var(--accent); border-radius: 8px; list-style: none; }
+#report { padding: 0; }

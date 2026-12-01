@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.task
+
+# Node
+node_modules/
+dist/
+
+# Vidéos
+*.mp4
+*.mov
+
+.DS_Store
