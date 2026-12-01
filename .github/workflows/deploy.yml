@@ -1,8 +1,10 @@
-name: Déploiement GitHub Pages
+name: Build et déploiement
 
 on:
   push:
     branches: [main]
+    paths: ['app/**', '.github/workflows/**']
+  pull_request:
     paths: ['app/**']
   workflow_dispatch:
 
@@ -10,6 +12,10 @@ permissions:
   contents: read
   pages: write
   id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -22,17 +28,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install
-      - run: npm run build
+      - run: npm install --no-audit --no-fund
+      - run: npx tsc --version && npm run typecheck
+      - run: npx vite build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: app/dist
+
   deploy:
+    # Ne déploie que depuis main ; nécessite Settings > Pages > Source = GitHub Actions
+    # (et un dépôt public sur un compte GitHub gratuit)
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/configure-pages@v5
       - id: deployment
         uses: actions/deploy-pages@v4
